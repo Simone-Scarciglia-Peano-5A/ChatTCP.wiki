@@ -1,9 +1,9 @@
 # _**FUNZIONAMENTO ESERCIZIO**_
 
-# _**TEORIA DEL PROTOCOLLO TCP**_
+## _**Teoria di TCP**_
 
-# _**FUNZIONAMENTO LATO CLIENT**_
+## _**Client**_
 
-# _**FUNZIONAMENTO LATO SERVER**_
+## _**Server**_
 
-# _**MODIFICHE EFFETTUATE PER L' ESERCIZIO**_
+## _**Modifiche effettuate per l'esercizio**_
