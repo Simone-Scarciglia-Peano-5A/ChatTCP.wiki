@@ -10,11 +10,11 @@ Il protocollo TCP, a differenza del protocollo UDP visto in precedenza, garantis
 
 ## _**Client**_
 Nel lato _Client_ abbiamo **2** classi:
-* _ClientTCP_,
-* _ThreadAscolta_.
+* _ClientTesto_,
+* _Listener_.
 
-La classe _ClientTCP_ contiene il **main** e si occupa di chiedere **l'indirizzo IP** del _**Server**_, il **numero di porta** per comunicare e **l'username** dell'utente. Attraverso l'utilizzo dell'indirizzo IP e della porta viene creato un **socket**. Inoltre all'interno del main viene inizializzato un Thread che poi rimarrà in ascolto dei messaggi. Ciò avviene grazie al flusso _**BufferedReader**_ e _**PrintWriter**_ che permettono di gestire i vari messaggi.
+La classe _ClientTesto_ contiene il **main** e si occupa di chiedere **l'indirizzo IP** del _**Server**_, il **numero di porta** per comunicare e **l'username** dell'utente. Attraverso l'utilizzo dell'indirizzo IP e della porta viene creato un **socket**. Inoltre all'interno del main viene inizializzato un Thread che poi rimarrà in ascolto dei messaggi. Ciò avviene grazie al flusso _**BufferedReader**_ e _**PrintWriter**_ che permettono di gestire i vari messaggi.
 
-La classe ThreadAscolto permette di **gestire i messaggi** provenienti dal **Server** attraverso il metodo _**run**_.
+La classe _Listener_ permette di **gestire i messaggi** provenienti dal **Server** attraverso il metodo _**run**_. Inoltre in questa classe viene **creato un buffer** contenente i messaggi ricevuti tramite il flusso **_BufferedReader_**.
 
 ## _**Server**_
