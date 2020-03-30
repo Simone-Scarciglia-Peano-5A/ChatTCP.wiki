@@ -19,9 +19,8 @@ Nel lato _Client_ abbiamo **2** classi:
 
 La classe _ClientTesto_ contiene il **main** e si occupa di chiedere **l'indirizzo IP** del _**Server**_, il **numero di porta** per comunicare.
 
-`String hostName = "127.0.0.1";`
-
-`int portNumber = 1234;`
+        String hostName = "127.0.0.1";
+        int portNumber = 1234;
 
 Attraverso l'utilizzo dell'indirizzo IP e della porta viene creato un **socket**. Inoltre all'interno del main viene inizializzato un Thread che poi rimarrà in ascolto dei messaggi. Ciò avviene grazie al flusso _**BufferedReader**_ e _**PrintWriter**_ che permettono di gestire i vari messaggi.
 
