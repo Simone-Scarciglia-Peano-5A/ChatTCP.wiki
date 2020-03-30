@@ -27,10 +27,17 @@ Attraverso l'utilizzo dell'indirizzo IP e della porta viene creato un **socket**
 
 La classe _Listener_ permette di **gestire i messaggi** provenienti dal **Server** attraverso il metodo _**run**_. Inoltre in questa classe viene **creato un buffer** contenente i messaggi ricevuti tramite il flusso **_BufferedReader_**.
 
+`BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));`
+
 ## _**Server**_
 Nel lato _Server_ abbiamo **3** classi:
 * _ServerTCP_,
 * _SocketWorker_,
 * _MessageManager_.
 
-La classe _ServerTCP_ contiene il **main** e si occupa di chiedere il numero della porta all'utente
+La classe _ServerTCP_ è la classe principale e contiene il **main**. In questa classe viene dichiarata la porta del Server per comunicare.
+
+`int portNumber = 1234; //porta a cui il server si metterà in ascolto`
+
+Anche nel Server viene creato un socket per stabilire la connessione.
+
