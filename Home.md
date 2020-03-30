@@ -58,9 +58,9 @@ Dopo aver creato la connessione con il socket, quest'ultimo viene **messo in att
             try{
                //mi metto in attesa di ricevere un nuovo messaggio da client
                line = in.readLine();
-               //il nuovo messaggio e' stato ricevuto e lo andiamo ad inserire nella variabile "messaggio"
-                 della classe EventoReceiver, il quale aggiornera' la variabile e richiedera' l'invio a
-                 ogni Worker, ognuno al proprio client
+               //il nuovo messaggio e' stato ricevuto e lo andiamo ad inserire nella variabile
+                 "messaggio" della classe EventoReceiver, il quale aggiornera' la variabile 
+                  e richiedera' l'invio a ogni Worker, ognuno al proprio client.
                messaggioReceived(line);
                //scrivi messaggio ricevuto su terminale
                System.out.println(clientPort + ">> " + line);
