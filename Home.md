@@ -41,3 +41,40 @@ La classe _ServerTCP_ è la classe principale e contiene il **main**. In questa 
 
 Anche nel Server viene creato un socket per stabilire la connessione.
 
+La classe _SocketWorker_ gestisce la connessione tra i vari Client e il Server. In questa classe viene implementato il metodo **run**, con il quale crea un nuovo **Thread**. Viene creata la connessione con il socket per ricevere ed inviare il messaggio.
+
+        BufferedReader in = null;
+        try{
+           //connessione con il socket per ricevere (in) e inviare(out) il testo da/al client connesso
+           in = new BufferedReader(new InputStreamReader(client.getInputStream()));
+           out = new PrintWriter(client.getOutputStream(), true);
+        } catch (IOException e) {
+          System.out.println("Errore: in|out fallito");
+          System.exit(-1);
+        }
+
+Dopo aver creato la connessione con il socket, quest'ultimo viene **messo in attesa** di ricevere un messaggio in input e, una volta che lo ha ricevuto, lo **inoltra** al Server.
+   
+            try{
+               //mi metto in attesa di ricevere un nuovo messaggio da client
+               line = in.readLine();
+               //il nuovo messaggio e' stato ricevuto e lo andiamo ad inserire nella variabile "messaggio" della classe EventoReceiver 
+               //il quale aggiornera' la variabile e richiedera' l'invio a ogni Worker, ognuno al proprio client
+               messaggioReceived(line);
+               //scrivi messaggio ricevuto su terminale
+               System.out.println(clientPort + ">> " + line);
+           } catch (IOException e) {
+            System.out.println("lettura da socket fallito");
+            System.exit(-1);
+           }
+
+La classe _MessageManager_, invece, **riceve** e **salva** l'ultimo messaggio inviato dai vari Client. Dopodichè lo **invia** a **tutti i SocketWorker**, che a loro volta lo mandano a tutti i Client connessi con quello stesso Server.
+
+    synchronized void sendNewMessaggio(String m) {
+        //aggiorna l'ultimo messaggio nella variabile dell'oggetto
+        this.messaggio = m;
+        //chiedi ad ogni worker di inviare il messaggio ricevuto
+        for (SocketWorker worker: this.workers) {
+            worker.sendMessaggio(this.messaggio);
+        }
+    }
